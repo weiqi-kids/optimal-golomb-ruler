@@ -1,0 +1,68 @@
+{
+  "round": "R82",
+  "agent": "W301",
+  "date": "2026-05-18",
+  "n_seeds": 12,
+  "n_runs": 72,
+  "in_band_hits": [],
+  "in_band_count": 0,
+  "algorithms": [
+    "Q-learning",
+    "PolicyGradient",
+    "SimulatedAnnealing",
+    "Genetic",
+    "MCTS-UCB1",
+    "SingleSwap-Greedy"
+  ],
+  "elapsed_sec": 122.37905812263489,
+  "per_algorithm_stats": {
+    "Q-learning": {
+      "n": 12,
+      "mean_log_dist": 2.6676796705076686,
+      "median_log_dist": 2.452400444666174,
+      "min_log_dist": 1.3158768998996075,
+      "median_best_rho": 42.466975869670165,
+      "min_best_rho": 11.261600752995212
+    },
+    "PolicyGradient": {
+      "n": 12,
+      "mean_log_dist": 2.677750589343358,
+      "median_log_dist": 2.5178884588055364,
+      "min_log_dist": 1.3596228981418448,
+      "median_best_rho": 42.70901740710898,
+      "min_best_rho": 11.809902278608783
+    },
+    "SimulatedAnnealing": {
+      "n": 12,
+      "mean_log_dist": 2.397229422742862,
+      "median_log_dist": 2.195346562371748,
+      "min_log_dist": 1.208374843644521,
+      "median_best_rho": 32.045818375401595,
+      "min_best_rho": 10.011833120768937
+    },
+    "Genetic": {
+      "n": 12,
+      "mean_log_dist": 2.567591577103294,
+      "median_log_dist": 2.426978594416778,
+      "min_log_dist": 1.2502027261427675,
+      "median_best_rho": 39.38856389787605,
+      "min_best_rho": 10.482203504306272
+    },
+    "MCTS-UCB1": {
+      "n": 12,
+      "mean_log_dist": 2.635468714367084,
+      "median_log_dist": 2.475300602161856,
+      "min_log_dist": 1.3109885899908504,
+      "median_best_rho": 40.78614747886037,
+      "min_best_rho": 11.201808509110366
+    },
+    "SingleSwap-Greedy": {
+      "n": 12,
+      "mean_log_dist": 2.4026557474568038,
+      "median_log_dist": 2.155619525545012,
+      "min_log_dist": 1.3216941921769387,
+      "median_best_rho": 30.77741481930225,
+      "min_best_rho": 11.333137942994727
+    }
+  }
+}

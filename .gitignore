@@ -1,0 +1,16 @@
+.proof-page/
+node_modules/
+.DS_Store
+
+# LaTeX byproducts (only .tex + .pdf tracked)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# Python caches (in case verify_numerics.py users add them)
+__pycache__/
+*.pyc

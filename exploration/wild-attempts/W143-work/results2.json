@@ -1,0 +1,86 @@
+{
+  "100": {
+    "N": 100,
+    "lindstrom": 14.16227766016838,
+    "et_size": 11,
+    "sg_size": 10,
+    "rand_size": 12,
+    "sa_size": 10,
+    "exp_size": 12,
+    "best_size": 11,
+    "gap": 3.16227766016838,
+    "time": 7.691044569015503
+  },
+  "200": {
+    "N": 200,
+    "lindstrom": 18.902738716817346,
+    "et_size": 14,
+    "sg_size": 13,
+    "rand_size": 15,
+    "sa_size": 11,
+    "exp_size": 15,
+    "best_size": 14,
+    "gap": 4.902738716817346,
+    "time": 7.763100624084473
+  },
+  "500": {
+    "N": 500,
+    "lindstrom": 28.089387820013776,
+    "et_size": 21,
+    "sg_size": 21,
+    "rand_size": 21,
+    "sa_size": 21,
+    "exp_size": 21,
+    "best_size": 21,
+    "gap": 7.089387820013776,
+    "time": 8.014022588729858
+  },
+  "1000": {
+    "N": 1000,
+    "lindstrom": 38.24618985358728,
+    "et_size": 27,
+    "sg_size": 31,
+    "rand_size": 27,
+    "sa_size": 31,
+    "exp_size": 31,
+    "best_size": 31,
+    "gap": 7.246189853587282,
+    "time": 12.552390336990356
+  },
+  "2000": {
+    "N": 2000,
+    "lindstrom": 52.40876259976002,
+    "et_size": 37,
+    "sg_size": 45,
+    "rand_size": 35,
+    "sa_size": 45,
+    "exp_size": 45,
+    "best_size": 45,
+    "gap": 7.408762599760017,
+    "time": 14.881135940551758
+  },
+  "5000": {
+    "N": 5000,
+    "lindstrom": 80.1196422711919,
+    "et_size": 54,
+    "sg_size": 63,
+    "rand_size": 50,
+    "sa_size": 63,
+    "exp_size": 63,
+    "best_size": 63,
+    "gap": 17.119642271191907,
+    "time": 34.43445301055908
+  },
+  "10000": {
+    "N": 10000,
+    "lindstrom": 111.0,
+    "et_size": 74,
+    "sg_size": 85,
+    "rand_size": 63,
+    "sa_size": 85,
+    "exp_size": 85,
+    "best_size": 85,
+    "gap": 26.0,
+    "time": 69.38561201095581
+  }
+}

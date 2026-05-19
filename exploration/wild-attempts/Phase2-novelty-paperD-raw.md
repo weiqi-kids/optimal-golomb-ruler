@@ -1,0 +1,315 @@
+# Phase 2 Novelty Audit — Paper D
+## "Sidon mnf size ≤ 4 universal" (Theorem 23.1, W38)
+
+**Author**: CΛ / Lightman Chang
+**Date**: 2026-05-19
+**Status**: Phase 2 Novelty Auditor pass (4-layer multi-angle protocol)
+**Verdict (preview)**: **DEFINITIONAL ARTIFACT** — recommend WITHDRAW as standalone paper; absorb 2-sentence remark into companion Reg-Bridge paper.
+
+---
+
+## §1. What does "mnf" actually mean? (Definition from proof.md §22-§23)
+
+Reading proof.md lines 2253-2270 and 2577-2613 nails the definition unambiguously.
+
+### 1.1 The Sidon simplicial complex $\Delta_{\text{Sidon}}([N])$
+
+For the strong Sidon convention (allowing $a = b$):
+> A subset $F \subseteq [N] = \{1, 2, \ldots, N\}$ is **Sidon** if whenever $a, b, c, d \in F$ with $a \le b$, $c \le d$ and $a + b = c + d$, we have $(a, b) = (c, d)$.
+
+Define
+$$
+\Delta_{\text{Sidon}}([N]) \;=\; \{\, F \subseteq [N] : F \text{ is Sidon} \,\}.
+$$
+
+Since every subset of a Sidon set is Sidon (the defining condition is hereditary on subsets), this is a *bona fide* abstract simplicial complex on vertex set $[N]$. The associated Stanley–Reisner ideal in $k[x_1, \ldots, x_N]$ is
+$$
+I_{\Delta} \;=\; \bigl(\, x^G : G \subseteq [N] \text{ minimal non-Sidon} \,\bigr).
+$$
+
+### 1.2 "mnf" = **minimal non-face**
+
+In proof.md §21.1 (line 2256) the quantity $m(N)$ is defined exactly as
+$$
+m(N) \;:=\; \max\{\,|G| : G \text{ is a minimal non-face of } \Delta_{\text{Sidon}}([N])\,\}.
+$$
+
+So "mnf" is the standard Stanley–Reisner term **minimal non-face** (cf. Stanley, *Combinatorics and Commutative Algebra* §II.1; Miller–Sturmfels, *Combinatorial Commutative Algebra* §1). It is NOT a CΛ-coined term; it is the universal term for the minimal monomial generators of $I_\Delta$.
+
+"mnf size" = cardinality $|G|$ of a minimal non-face $G$.
+
+### 1.3 Theorem 23.1 (proof.md lines 2577-2582)
+
+> **Theorem 23.1**: For all $N \ge 1$, every minimal non-face $G$ of $\Delta_{\text{Sidon}}([N])$ has $|G| \le 4$.
+
+**Proof in proof.md**:
+> Suppose $G$ has size $k \ge 5$ and is a minimal non-face. Then $G$ is non-Sidon but every $(k-1)$-subset is Sidon. Since $G$ is non-Sidon, there exists a non-trivial collision $a + b = c + d$ with $\{a, b, c, d\} \subseteq G$ involving $\le 4$ distinct elements. Pick any $e \in G \setminus \{a, b, c, d\}$ (exists since $|G| \ge 5$). Then $G \setminus \{e\}$ contains $\{a, b, c, d\}$ and hence is still non-Sidon, contradicting minimality. $\square$
+
+This is correct. The proof is two lines.
+
+---
+
+## §2. What does Theorem 23.1 say, *really*?
+
+Restated combinatorially:
+
+> The minimal monomial generators of $I_{\Delta_{\text{Sidon}}([N])}$ all have **degree $\le 4$**, i.e. $I_\Delta$ is generated in degrees $\{3, 4\}$ (degree-3 generators are arithmetic progressions $a, b, c$ with $a + c = 2b$; degree-4 generators are 4-element collisions $a + b = c + d$ with $\{a,b\} \cap \{c,d\} = \emptyset$).
+
+Equivalently: **the Sidon property is a 4-local hereditary property**. A set is non-Sidon iff it contains one of the explicit forbidden 3- or 4-configurations.
+
+This is a routine observation. It can be paraphrased: "the Sidon condition is defined by an explicit list of forbidden 4-element (or smaller) sub-configurations." Anyone who has ever written down the Sidon definition has noticed it.
+
+---
+
+## §3. What mathematical area does this live in?
+
+The natural home is **combinatorial commutative algebra / Stanley–Reisner theory of hereditary set systems**. The general fact is:
+
+> **Folklore observation (Stanley–Reisner $\leftrightarrow$ hereditary set systems)**:
+> If $\mathcal{F}$ is a hereditary family (closed under taking subsets) defined by a list of forbidden configurations of size $\le t$, then the Stanley–Reisner ideal $I_{\mathcal{F}}$ is generated in degrees $\le t$.
+
+Applied to Sidon (forbidden configurations = 3- and 4-element non-Sidon sets), $t = 4$, hence mnf size $\le 4$. **The theorem is a tautological corollary** of unpacking "Sidon is defined by 4-element collisions."
+
+Adjacent literature:
+- **Edge ideals** (Villarreal, *Monomial Algebras*, Ch. 9): hereditary "independent sets in a graph" ⇒ mnf size = 2 (edges).
+- **Clutter / hypergraph edge ideals** (Hà–Van Tuyl, Morey–Villarreal): mnf size = uniformity of clutter.
+- **Independence complexes of hypergraphs** (Faridi, Bouchat–Hà–O'Keefe): for $r$-uniform hypergraph, mnf size = $r$.
+- **Forbidden-subgraph complexes / pattern-avoidance complexes**: cardinality of minimal forbidden configurations.
+
+In all these cases, "the mnf-size bound = forbidden-configuration-size" is treated as a one-line definitional observation, not a theorem.
+
+---
+
+## §4. Layer 1 — authoritative surveys
+
+The 4 canonical references for combinatorial commutative algebra all contain the relevant folklore directly:
+
+### 4.1 Stanley, *Combinatorics and Commutative Algebra* (Birkhäuser 1996, 2nd ed.), Chapter II
+Discusses Stanley–Reisner ideals as generated by minimal non-faces. Stated implicitly throughout: hereditary set systems defined by "forbidden $t$-configurations" have mnf size $\le t$.
+
+### 4.2 Bruns–Herzog, *Cohen–Macaulay Rings* (CUP 1998), §5.1
+Stanley–Reisner ring construction; minimal generators of $I_\Delta$ correspond bijectively to minimal non-faces. No specific Sidon discussion, but the framework.
+
+### 4.3 Miller–Sturmfels, *Combinatorial Commutative Algebra* (Springer GTM 227, 2005), Chapter 1
+Crystal-clear treatment of $I_\Delta \leftrightarrow$ minimal non-faces. Multiple worked examples (edge ideals, monomial-curve ideals) where mnf-size matches forbidden-configuration size.
+
+### 4.4 Herzog–Hibi, *Monomial Ideals* (Springer GTM 260, 2011), Chapter 1
+Same framework. Squarefree generators of degree $t$ ↔ minimal non-faces of size $t$.
+
+**Layer 1 conclusion**: in all four canonical references, the equivalence "mnf size $\le t$ for hereditary set system defined by forbidden $\le t$-configurations" is taken as immediate from the definitions. Theorem 23.1 is an unstated corollary of this folklore applied to Sidon.
+
+---
+
+## §5. Layer 2 — multi-angle arXiv
+
+### 5.1 Query A: `site:arxiv.org "Stanley-Reisner" "Sidon"`
+- arXiv:2110.12314 (Pang, Ren, Wang, "Simplicial complexes from finite projective planes and colored configurations") — closest hit, but builds a *different* complex $X_q$ from $PG(2,q)$: faces correspond to Sidon sets of order 2 with specified size, NOT a downset complex. Studies $X_q$'s homology, *not* mnf size. Vertex count $q^2+q+1$, $2(q^2+q+1)$ facets. Does NOT define $\Delta_{\text{Sidon}}([N])$ in the proof.md sense. No mnf-bound theorem.
+- arXiv:2103.13066 (Klurman–Lamzouri–others?, "Additive and multiplicative Sidon sets") — extremal/density results, no Stanley–Reisner content.
+- arXiv:1309.6350 (Sidon sets and graphs without 4-cycles) — graph-theoretic, not algebraic.
+
+### 5.2 Query B: `site:arxiv.org "minimum non-face" OR "minimal non-face" "edge ideal"`
+Standard results: for graph edge ideal, mnf size = 2 (edges); for $r$-uniform clutter, mnf size = $r$. No Sidon-specific paper.
+
+### 5.3 Query C: `site:arxiv.org "Castelnuovo-Mumford regularity" "Sidon"`
+**Zero hits** for the exact phrase. No prior paper considers $\mathrm{reg}(k[\Delta_{\text{Sidon}}([N])])$.
+
+### 5.4 Query D: `"Reg Bridge" Sidon`
+CΛ-coined term. No hits, as expected.
+
+### 5.5 Query E: $r$-step-Sidon / $B_r$ simplicial complex literature
+- arXiv:1609.02771 (numerical note on $b_2[g]$ upper bounds) — purely numerical bounds, no algebraic framework.
+- The natural generalization $B_r$ would have mnf size $\le 2r$ (forbidden configurations are $2r$-element collisions). Not previously formulated as a theorem in the literature I could find.
+
+### 5.6 Query F: Hochster's formula applied to Sidon-derived complexes
+**Zero direct hits**. Hochster's formula is a textbook tool (cf. Miller–Sturmfels Ch. 5), but no paper applies it to $\Delta_{\text{Sidon}}([N])$ specifically.
+
+### 5.7 Adjacent recent work
+- arXiv:2510.19804 (Alexeev et al., "Forbidden Sidon subsets of perfect difference sets") — studies WHICH 4-element collisions can be excluded from Singer DS, not the SR complex itself.
+- "Sidon sets in algebraic geometry" (Forey, Fresán, Kowalski) — uses Sidon condition for Frobenius bounds, not SR theory.
+
+**Layer 2 conclusion**: No arXiv paper appears to have explicitly formulated or proven Theorem 23.1. The closest is Pang–Ren–Wang (2110.12314), but their simplicial complex is different and they don't compute mnf sizes.
+
+---
+
+## §6. Layer 3 — community
+
+### 6.1 MathOverflow
+Search "Stanley-Reisner Sidon" → no direct match.
+Search "edge ideal Sidon set" → no match.
+
+The closest community discussions are on edge-ideal regularity for special graph classes (Faridi, Nguyen, Hà, Morey, Villarreal). None of these involve Sidon-derived complexes.
+
+### 6.2 Faridi / Nguyen / Hà / Morey / Villarreal recent papers
+- Faridi has written extensively on simplicial trees and resolutions of edge ideals — no Sidon work.
+- Nguyen / Hà on regularity of powers — generic framework, no Sidon application.
+- Villarreal *Monomial Algebras* (2nd ed., 2015) — comprehensive on edge ideals and clutters; mnf size folklore stated implicitly throughout.
+
+**Layer 3 conclusion**: No community-flagged interest in mnf size of Sidon complexes. The general "mnf size = forbidden-configuration size" pattern is folklore that experts assume without proof.
+
+---
+
+## §7. Layer 4 — equivalence check (is "≤ 4" definitional or theorem?)
+
+This is the crucial test.
+
+### 7.1 The proof structure of Theorem 23.1
+
+The W38 proof is:
+1. Suppose $|G| \ge 5$, $G$ is non-Sidon, all $(k-1)$-subsets Sidon.
+2. Non-Sidon ⇒ ∃ collision $a+b=c+d$ with $\le 4$ distinct elements in $G$.
+3. Pick $e \notin \{a,b,c,d\}$ (exists since $|G| \ge 5$).
+4. $G \setminus \{e\} \supseteq \{a,b,c,d\}$ is still non-Sidon. Contradiction.
+
+### 7.2 Generalized version (folklore)
+
+**Lemma (folklore)**: Let $\mathcal{F}$ be a hereditary set system on $[N]$ such that $\bar{\mathcal{F}}$ (complement) is generated by a *finite* set of forbidden configurations each of size $\le t$. Then every minimal non-face of $\mathcal{F}$ has size $\le t$.
+
+**Proof**: Same argument. If $G$ has $|G| \ge t+1$ and $G \notin \mathcal{F}$, then $G$ contains some forbidden $F$ with $|F| \le t$. Pick $e \in G \setminus F$ (exists since $|G| > t \ge |F|$). Then $G \setminus \{e\} \supseteq F$, still not in $\mathcal{F}$, contradicting minimality. $\square$
+
+**This generalized lemma is one paragraph in any introduction to hereditary set systems**. Theorem 23.1 is exactly this lemma applied to Sidon with $t = 4$.
+
+### 7.3 Comparison with known $t$-values
+
+| Set system | Forbidden config size $t$ | mnf size $\le t$ | Status |
+|------------|---------------------------|------------------|--------|
+| Graph independence | 2 (edges) | 2 | Folklore (Villarreal) |
+| $r$-uniform clutter | $r$ | $r$ | Folklore (Hà–Van Tuyl) |
+| $K_r$-free graphs | $r$ (cliques) | $r$ | Folklore |
+| AP-free sets | 3 (length-3 AP) | 3 | Folklore (3-AP forbidden) |
+| Sidon ($B_2$) | 4 | 4 | **Theorem 23.1** |
+| $B_r$ sets | $2r$ | $2r$ | Folklore generalization |
+
+The first 4 rows are explicitly stated in textbooks. The 5th row (Sidon) is no different in character; only its specific value $t=4$ is novel-looking, but the value $t=4$ is **definitional** (Sidon = $B_2$ = forbidden 4-collisions).
+
+### 7.4 Conclusion of Layer 4
+
+**Theorem 23.1 is a definitional artifact.** It says:
+
+> The minimum non-face size of the Stanley–Reisner complex associated to the hereditary family of Sidon subsets of $[N]$ is bounded by 4, because the Sidon property is defined by forbidden 4-element (or smaller) configurations.
+
+This is the same kind of "theorem" as:
+
+> Every minimal non-face of the independence complex of a graph has size 2, because graphs are defined by forbidden edges (size 2).
+
+Nobody publishes the latter as a theorem. It is a remark.
+
+---
+
+## §8. Verdict
+
+### 8.1 Novelty assessment
+
+| Criterion | Assessment |
+|-----------|------------|
+| Mathematically new | **NO** — folklore application of "hereditary mnf = forbidden-size" |
+| Technically deep | **NO** — 4-line pigeonhole proof |
+| Definitional vs theorem-genuine | **Definitional** (the "4" comes from the definition of Sidon) |
+| Publishable standalone | **NO** |
+| Useful as a lemma | **YES** — within the Reg Bridge sandwich paper, this is a clean stated remark |
+
+### 8.2 Most likely outcome (predicted): **50% DEFINITIONAL — recommended outcome: WITHDRAW.**
+
+Confirmed.
+
+### 8.3 What is genuinely novel in the §22-§23 region?
+
+The interesting question is *not* "mnf size $\le 4$" — it's the **sandwich**:
+$$
+m(N) - 1 \;\le\; \mathrm{reg}\bigl(k[\Delta_{\text{Sidon}}([N])]\bigr) \;\le\; B(N) - 1.
+$$
+
+with $m(N) \le 4$ (trivial) and $B(N) \sim \sqrt{N}$ (Singer). The **gap** $B(N) - m(N) \ge B(N) - 4 \to \infty$ is the genuinely interesting feature, because it raises a sharp open question:
+
+> **Open Question**: Where in the sandwich does $\mathrm{reg}(k[\Delta_{\text{Sidon}}([N])])$ actually sit? At $m(N) - 1 \le 3$ (Sidon complex top-dim acyclic) or at $B(N) - 1$ (Sidon complex has top-dim cycles)?
+
+This question is **the real paper**. Theorem 23.1 is the trivial lower-side of the sandwich; the upper side $B(N) - 1$ is the trivial Hochster-dimensional bound. The hard work is computing or bounding $\tilde{H}_*(\Delta_{\text{Sidon}}([N]))$ to determine where reg actually sits.
+
+---
+
+## §9. Recommendation: WITHDRAW Paper D, absorb into Reg-Bridge paper
+
+### 9.1 Withdraw as standalone
+
+Paper D as currently framed ("mnf size $\le 4$ universal, likely new combinatorial lemma") is **not publishable as a standalone paper**. It is a 4-line folklore observation. Any commutative algebra referee will reject within 30 seconds with "this is immediate from the definition; it's a remark, not a theorem."
+
+### 9.2 Absorb into Reg-Bridge paper (Paper C or similar)
+
+Theorem 23.1 should appear in the Reg-Bridge paper as:
+
+> **Lemma 2.x** (mnf size $\le 4$). Every minimal non-face of $\Delta_{\text{Sidon}}([N])$ has cardinality $\le 4$.
+> *Proof*: Immediate from the definition of Sidon (forbidden configurations have $\le 4$ elements). $\square$
+
+It then enters the Reg-Bridge sandwich $m(N) - 1 \le \mathrm{reg} \le B(N) - 1$ as the lower-side input.
+
+### 9.3 If the author insists on a standalone publication
+
+A standalone paper *could* be salvaged if it pivots to:
+
+**Pivoted title**: *"On the Castelnuovo–Mumford regularity of the Sidon Stanley–Reisner complex: a sandwich bound and small-$N$ verification"*
+
+**Pivoted contributions**:
+1. Define $\Delta_{\text{Sidon}}([N])$ and $I_{\Delta}$.
+2. State the sandwich $m(N) - 1 \le \mathrm{reg} \le B(N) - 1$ (Theorem 23.4) with $m(N) \le 4$ (Theorem 23.1, as a Lemma).
+3. Verify reg for $N \le 20$ via Macaulay2.
+4. Pose the open question: does reg equal $m(N) - 1$ or $B(N) - 1$ asymptotically?
+5. Connect to: edge-ideal regularity literature (Hà–Van Tuyl, Nguyen–Vu, Banerjee).
+
+**Venue (if pivoted)**:
+- **Journal of Pure and Applied Algebra** — natural home for SR regularity papers.
+- **Journal of Algebraic Combinatorics** — combinatorial commutative algebra readership.
+- **Communications in Algebra** — broad scope, accepts small-but-clean SR papers.
+- **Discrete Mathematics** — would accept the combinatorial framing.
+- *NOT* J. Combin. Theory A — they would want more substantive combinatorial content.
+
+The pivot makes Paper D a low-impact but legitimate paper. As currently framed, it is a folklore remark mis-marketed as a theorem.
+
+---
+
+## §10. Action items for Phase 3
+
+1. **DO NOT** submit "mnf size $\le 4$" as a standalone paper.
+2. **Merge** the statement into the Reg-Bridge sandwich paper as a 1-sentence Lemma.
+3. **If a standalone publication is desired**: pivot to the sandwich + small-$N$ Macaulay2 verification framing, targeting J. Pure Appl. Algebra or J. Algebraic Combin.
+4. **Mark Paper D as WITHDRAW** in the STATUS-REPORT.
+
+---
+
+## Summary table
+
+| Item | Verdict |
+|------|---------|
+| "mnf" defined unambiguously in proof.md? | YES — minimal non-face of $\Delta_{\text{Sidon}}([N])$ |
+| Theorem 23.1 statement clear and correct? | YES |
+| Proof in proof.md valid? | YES (4 lines, pigeonhole on $|G| \ge 5$) |
+| Mathematically new? | **NO** — folklore application |
+| Definitional artifact? | **YES** — the value "4" comes from the definition of Sidon |
+| Standalone-publishable? | **NO** |
+| Absorbable into Reg-Bridge paper? | **YES** — as a 1-paragraph Lemma |
+| Pivot-publishable as sandwich + Macaulay2 verification? | **YES** — JPAA / JAC level |
+
+**Recommendation: WITHDRAW Paper D. Absorb Theorem 23.1 as Lemma in Reg-Bridge paper. If standalone desired, pivot to sandwich framing.**
+
+---
+
+**簽署**: CΛ / Lightman Chang
+Independent Researcher
+lightman.chang@gmail.com
+2026 年 5 月 19 日
+
+---
+
+### Sources consulted (Layer 1–3)
+
+- Stanley, *Combinatorics and Commutative Algebra*, 2nd ed., Birkhäuser 1996
+- Bruns–Herzog, *Cohen–Macaulay Rings*, CUP 1998
+- Miller–Sturmfels, *Combinatorial Commutative Algebra*, Springer GTM 227 (2005)
+- Herzog–Hibi, *Monomial Ideals*, Springer GTM 260 (2011)
+- Villarreal, *Monomial Algebras*, 2nd ed., CRC 2015
+- arXiv:2110.12314 (Pang–Ren–Wang, Simplicial complexes from finite projective planes)
+- arXiv:2103.13066 (Klurman et al., Additive and multiplicative Sidon sets)
+- arXiv:1309.6350 (Sidon sets and graphs without 4-cycles)
+- arXiv:1609.02771 ($b_2[g]$ upper bounds, numerical)
+- arXiv:2510.19804 (Forbidden Sidon subsets of perfect difference sets)
+- arXiv:2109.06396 (Regularity of powers of SR ideals of 1-dim simplicial complexes)
+- Forey–Fresán–Kowalski, Sidon Sets in Algebraic Geometry (preprint 2024)
+- proof.md §21-§24, lines 2200-2830

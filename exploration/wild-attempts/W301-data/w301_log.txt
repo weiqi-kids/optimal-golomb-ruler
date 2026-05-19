@@ -1,0 +1,127 @@
+# W301 AI/RL adversarial Sidon search
+# Date 2026-05-18, R82
+# numpy=1.26.4
+# Output dir = /root/proof/optimal-golomb-ruler/exploration/wild-attempts/W301-data
+
+# 12 seeds prepared in N in [1000, 10000]:
+#            ET-p23  N= 1058  k=  23  rho=   53.6446  band=[ 2.2071,  2.3881]  sidon=True
+#            ET-p29  N= 1682  k=  29  rho=   45.9942  band=[ 2.2651,  2.5306]  sidon=True
+#            ET-p37  N= 2738  k=  37  rho=   68.1251  band=[ 2.3257,  2.6895]  sidon=True
+#            ET-p47  N= 4418  k=  47  rho=  147.0184  band=[ 2.3849,  2.8553]  sidon=True
+#            ET-p59  N= 6962  k=  59  rho=  185.3942  band=[ 2.4409,  3.0223]  sidon=True
+#            ET-p67  N= 8978  k=  67  rho=  216.5015  band=[ 2.4722,  3.1199]  sidon=True
+#       Cill-p23-a2  N= 1058  k=  23  rho=   53.6446  band=[ 2.2071,  2.3881]  sidon=True
+#       Cill-p37-a2  N= 2738  k=  37  rho=  104.0149  band=[ 2.3257,  2.6895]  sidon=True
+#       Cill-p53-a2  N= 5618  k=  53  rho=  172.0576  band=[ 2.4145,  2.9424]  sidon=True
+#       RG-N1024-s7  N= 1024  k=  21  rho=   13.1195  band=[ 2.2030,  2.3784]  sidon=True
+#      RG-N4096-s13  N= 4096  k=  35  rho=   22.7962  band=[ 2.3755,  2.8284]  sidon=True
+#      RG-N8192-s17  N= 8192  k=  44  rho=   33.3073  band=[ 2.4609,  3.0844]  sidon=True
+
+# Seed: ET-p23  (N=1058, k=23)
+  [Q ] episodes=80 best_rho=18.9092 band=[2.2071, 2.3881]  in_band=False
+  [PG] episodes=80 best_rho=19.9057 band=[2.2071, 2.3881]  in_band=False
+  [SA] steps=4000 best_rho=12.0993 band=[2.2071, 2.3881]  in_band=False
+  [GA] gens=30 pop=8 best_rho=11.8264 band=[2.2071, 2.3881]  in_band=False
+  [MC] sims=80 best_rho=13.2437 band=[2.2071, 2.3881]  in_band=False
+  [SS] steps=2500 best_rho=13.5534 band=[2.2071, 2.3881]  in_band=False
+
+# Seed: ET-p29  (N=1682, k=29)
+  [Q ] episodes=50 best_rho=25.0833 band=[2.2651, 2.5306]  in_band=False
+  [PG] episodes=50 best_rho=33.6183 band=[2.2651, 2.5306]  in_band=False
+  [SA] steps=3000 best_rho=19.3332 band=[2.2651, 2.5306]  in_band=False
+  [GA] gens=25 pop=8 best_rho=29.5474 band=[2.2651, 2.5306]  in_band=False
+  [MC] sims=60 best_rho=32.5711 band=[2.2651, 2.5306]  in_band=False
+  [SS] steps=2000 best_rho=18.9522 band=[2.2651, 2.5306]  in_band=False
+
+# Seed: ET-p37  (N=2738, k=37)
+  [Q ] episodes=50 best_rho=53.2106 band=[2.3257, 2.6895]  in_band=False
+  [PG] episodes=50 best_rho=51.7998 band=[2.3257, 2.6895]  in_band=False
+  [SA] steps=3000 best_rho=37.6264 band=[2.3257, 2.6895]  in_band=False
+  [GA] gens=25 pop=8 best_rho=48.8884 band=[2.3257, 2.6895]  in_band=False
+  [MC] sims=60 best_rho=49.0012 band=[2.3257, 2.6895]  in_band=False
+  [SS] steps=2000 best_rho=36.2501 band=[2.3257, 2.6895]  in_band=False
+
+# Seed: ET-p47  (N=4418, k=47)
+  [Q ] episodes=30 best_rho=126.6716 band=[2.3849, 2.8553]  in_band=False
+  [PG] episodes=30 best_rho=126.5563 band=[2.3849, 2.8553]  in_band=False
+  [SA] steps=2000 best_rho=82.6843 band=[2.3849, 2.8553]  in_band=False
+  [GA] gens=18 pop=8 best_rho=125.9553 band=[2.3849, 2.8553]  in_band=False
+  [MC] sims=40 best_rho=113.8001 band=[2.3849, 2.8553]  in_band=False
+  [SS] steps=1500 best_rho=55.8337 band=[2.3849, 2.8553]  in_band=False
+
+# Seed: ET-p59  (N=6962, k=59)
+  [Q ] episodes=30 best_rho=169.2081 band=[2.4409, 3.0223]  in_band=False
+  [PG] episodes=30 best_rho=161.6028 band=[2.4409, 3.0223]  in_band=False
+  [SA] steps=2000 best_rho=142.5423 band=[2.4409, 3.0223]  in_band=False
+  [GA] gens=18 pop=8 best_rho=150.8343 band=[2.4409, 3.0223]  in_band=False
+  [MC] sims=40 best_rho=167.0663 band=[2.4409, 3.0223]  in_band=False
+  [SS] steps=1500 best_rho=139.0370 band=[2.4409, 3.0223]  in_band=False
+
+# Seed: ET-p67  (N=8978, k=67)
+  [Q ] episodes=30 best_rho=197.9493 band=[2.4722, 3.1199]  in_band=False
+  [PG] episodes=30 best_rho=193.8840 band=[2.4722, 3.1199]  in_band=False
+  [SA] steps=2000 best_rho=190.1031 band=[2.4722, 3.1199]  in_band=False
+  [GA] gens=18 pop=8 best_rho=194.1364 band=[2.4722, 3.1199]  in_band=False
+  [MC] sims=40 best_rho=197.5100 band=[2.4722, 3.1199]  in_band=False
+  [SS] steps=1500 best_rho=183.0225 band=[2.4722, 3.1199]  in_band=False
+
+# Seed: Cill-p23-a2  (N=1058, k=23)
+  [Q ] episodes=80 best_rho=20.9723 band=[2.2071, 2.3881]  in_band=False
+  [PG] episodes=80 best_rho=17.1190 band=[2.2071, 2.3881]  in_band=False
+  [SA] steps=4000 best_rho=10.4830 band=[2.2071, 2.3881]  in_band=False
+  [GA] gens=30 pop=8 best_rho=14.0979 band=[2.2071, 2.3881]  in_band=False
+  [MC] sims=80 best_rho=21.2692 band=[2.2071, 2.3881]  in_band=False
+  [SS] steps=2500 best_rho=12.5187 band=[2.2071, 2.3881]  in_band=False
+
+# Seed: Cill-p37-a2  (N=2738, k=37)
+  [Q ] episodes=50 best_rho=81.4559 band=[2.3257, 2.6895]  in_band=False
+  [PG] episodes=50 best_rho=80.5056 band=[2.3257, 2.6895]  in_band=False
+  [SA] steps=3000 best_rho=53.0797 band=[2.3257, 2.6895]  in_band=False
+  [GA] gens=25 pop=8 best_rho=65.6805 band=[2.3257, 2.6895]  in_band=False
+  [MC] sims=60 best_rho=81.4856 band=[2.3257, 2.6895]  in_band=False
+  [SS] steps=2000 best_rho=60.4755 band=[2.3257, 2.6895]  in_band=False
+
+# Seed: Cill-p53-a2  (N=5618, k=53)
+  [Q ] episodes=30 best_rho=151.1766 band=[2.4145, 2.9424]  in_band=False
+  [PG] episodes=30 best_rho=154.1411 band=[2.4145, 2.9424]  in_band=False
+  [SA] steps=2000 best_rho=126.2240 band=[2.4145, 2.9424]  in_band=False
+  [GA] gens=18 pop=8 best_rho=148.3616 band=[2.4145, 2.9424]  in_band=False
+  [MC] sims=40 best_rho=147.6965 band=[2.4145, 2.9424]  in_band=False
+  [SS] steps=1500 best_rho=133.3689 band=[2.4145, 2.9424]  in_band=False
+
+# Seed: RG-N1024-s7  (N=1024, k=21)
+  [Q ] episodes=80 best_rho=11.2616 band=[2.2030, 2.3784]  in_band=False
+  [PG] episodes=80 best_rho=11.8099 band=[2.2030, 2.3784]  in_band=False
+  [SA] steps=4000 best_rho=10.0118 band=[2.2030, 2.3784]  in_band=False
+  [GA] gens=30 pop=8 best_rho=10.4822 band=[2.2030, 2.3784]  in_band=False
+  [MC] sims=80 best_rho=11.2018 band=[2.2030, 2.3784]  in_band=False
+  [SS] steps=2500 best_rho=11.3331 band=[2.2030, 2.3784]  in_band=False
+
+# Seed: RG-N4096-s13  (N=4096, k=35)
+  [Q ] episodes=30 best_rho=21.1037 band=[2.3755, 2.8284]  in_band=False
+  [PG] episodes=30 best_rho=22.7962 band=[2.3755, 2.8284]  in_band=False
+  [SA] steps=2000 best_rho=19.5418 band=[2.3755, 2.8284]  in_band=False
+  [GA] gens=18 pop=8 best_rho=21.8351 band=[2.3755, 2.8284]  in_band=False
+  [MC] sims=40 best_rho=20.9822 band=[2.3755, 2.8284]  in_band=False
+  [SS] steps=1500 best_rho=20.5578 band=[2.3755, 2.8284]  in_band=False
+
+# Seed: RG-N8192-s17  (N=8192, k=44)
+  [Q ] episodes=30 best_rho=31.7233 band=[2.4609, 3.0844]  in_band=False
+  [PG] episodes=30 best_rho=30.1319 band=[2.4609, 3.0844]  in_band=False
+  [SA] steps=2000 best_rho=26.4652 band=[2.4609, 3.0844]  in_band=False
+  [GA] gens=18 pop=8 best_rho=29.8888 band=[2.4609, 3.0844]  in_band=False
+  [MC] sims=40 best_rho=29.1378 band=[2.4609, 3.0844]  in_band=False
+  [SS] steps=1500 best_rho=25.3047 band=[2.4609, 3.0844]  in_band=False
+
+
+# Summary:
+#   total runs: 72  in-band hits: 0
+#               Q-learning: n= 12 med_log_d=2.4524 min_log_d=1.3159 med_rho=42.4670
+#           PolicyGradient: n= 12 med_log_d=2.5179 min_log_d=1.3596 med_rho=42.7090
+#       SimulatedAnnealing: n= 12 med_log_d=2.1953 min_log_d=1.2084 med_rho=32.0458
+#                  Genetic: n= 12 med_log_d=2.4270 min_log_d=1.2502 med_rho=39.3886
+#                MCTS-UCB1: n= 12 med_log_d=2.4753 min_log_d=1.3110 med_rho=40.7861
+#        SingleSwap-Greedy: n= 12 med_log_d=2.1556 min_log_d=1.3217 med_rho=30.7774
+# elapsed: 122.4 s
+
+# W301 DONE.

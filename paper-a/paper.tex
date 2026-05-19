@@ -1,0 +1,916 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage[hidelinks]{hyperref}
+
+% --- theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+% --- math operators / shorthands
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Prob}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\refl}{\mathrm{refl}}
+
+\title[Cube counts on integer Sidon sets and a Bloom--Golomb pair]
+      {An explicit cube-count formula for integer Sidon sets and a
+       cyclic $U^3$ analysis of a classical Bloom--Golomb pair}
+
+\author{Lightman Chang}
+\address{Independent Researcher}
+\email{lightman.chang@gmail.com}
+
+\date{\today}
+
+\subjclass[2020]{Primary 11B83, 11B30; Secondary 05B10}
+\keywords{Sidon set, Gowers uniformity norm, additive energy,
+homometric set, Bloom--Golomb pair}
+
+\begin{document}
+
+\begin{abstract}
+For every integer Sidon set $S$ with $|S| = n$ and every $k \ge 1$, we
+record the explicit closed form $T_k(S) = n + k\,n(n-1)$ for the
+number of integer $2^k$-cubes $(x; h_1, \ldots, h_k)$ contained in
+$S$. The $k = 2$ case is the classical Sidon additive-energy identity
+$E(S,S) = 2n^2 - n$ recorded in Tao--Vu (Prop.~4.29) and Kowalski
+(Prop.~2.3.7); the extension to $k \ge 3$ is a two-line corollary of
+the same parallelogram-exclusion lemma, which we have not found stated
+explicitly in the surveyed literature. As an application we revisit
+the homometric Sidon pair $(R(3,-2), S(3,-2))$ from the
+Bloom--Golomb two-parameter family (Bloom 1977; Bloom--Golomb 1977),
+which up to reflection coincides with the size-$6$ pair $A =
+\{0,1,5,7,15,18\}$, $B = \{0,1,3,8,14,18\}$. The cube-count formula
+forces $T_k(A) = T_k(B)$ for every $k$. We prove, however, that the
+centered cyclic $U^3$ norms of $\ind_A$ and $\ind_B$ on $\Z/N\Z$
+differ at $N = 41$ and $N = 43$ while coinciding at $N = 37, 47, 53$.
+The discrepancy is explained by the modular zero count of a length-$5$
+linear relation with a doubled coefficient,
+$2 s_1 - s_2 - s_3 - s_4 + s_5 \equiv 0 \pmod{N}$, whose integer
+version is shared by Sidon-homometric pairs but whose modular version
+need not be.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Setting and result}
+
+A finite set $S \subset \Z$ is a \emph{Sidon set} (or $B_2$-set,
+following Sidon's original work~\cite{Sidon1932}) if its ordered
+pairwise differences $s - s'$, $s \ne s' \in S$, are distinct. Equivalently, the autocorrelation
+\[
+  r_{S-S}(d) := \#\{(a,b) \in S^2 : a - b = d\}
+\]
+satisfies $r_{S-S}(0) = |S|$ and $r_{S-S}(d) \in \{0,1\}$ for $d \ne
+0$. Sidon sets in $[1,N]$ have cardinality at most $\sqrt{N} +
+O(N^{1/4})$ (Erd\H{o}s--Tur\'an~\cite{ErdosTuran1941}, Lindstr\"om
+\cite{Lindstrom1969}); the Singer~\cite{Singer1938}
+and Bose--Chowla~\cite{BoseChowla1962} constructions give
+$\sqrt{N} - O(N^{1/2 - c})$ from below. The remaining Erd\H{o}s--Sidon
+gap is the long-standing open problem behind the field; we do not
+address it.
+
+This note is concerned instead with two clean and seemingly
+unrecorded calculations on integer Sidon sets, and with an honest
+reading of a 49-year-old counterexample.
+
+For $k \ge 1$, an \emph{integer $2^k$-cube in $S$} is a tuple
+$(x; h_1, \ldots, h_k) \in \Z^{k+1}$ with
+$x + \omega \cdot h \in S$ for every $\omega \in \{0,1\}^k$, where
+$\omega \cdot h := \sum_{i=1}^k \omega_i h_i$. Write
+$T_k(S) := \#\{\text{integer $2^k$-cubes in $S$}\}$. Such cubes are
+the basic configuration controlled by the Gowers uniformity norm
+$U^k$: when $N$ is large enough that no cube wraps around (concretely
+$N > 2k(\max S - \min S)$ suffices),
+$\|\ind_S\|_{U^k(\Z/N\Z)}^{2^k} = T_k(S)/N^{k+1}$ in the convention
+of Tao--Vu~\cite[Eq.~(11.2)]{TaoVu2006}.
+
+\begin{theorem}\label{thm:cube-count}
+For every Sidon set $S \subset \Z$ of cardinality $n$ and every
+$k \ge 1$,
+\[
+  T_k(S) \;=\; n + k\,n(n-1) \;=\; n\bigl(k(n-1) + 1\bigr).
+\]
+\end{theorem}
+
+In particular $T_k(S)$ depends only on $n = |S|$, not on the
+autocorrelation $r_{S-S}$ and not on any finer arithmetic structure of
+$S$. The $k = 1$ value $T_1(S) = n^2$ is trivially $|S \times S|$.
+The $k = 2$ value $T_2(S) = 2n^2 - n$ is the classical additive-energy
+identity $E(S,S)$ for a Sidon set, recorded in
+Tao--Vu~\cite[Prop.~4.29, p.~173 and Eq.~(11.2), pp.~418--419]{TaoVu2006}
+and in Kowalski~\cite[Prop.~2.3.7]{Kowalski2025}. The extension to
+$k \ge 3$ in Theorem~\ref{thm:cube-count} reduces by an elementary
+parallelogram-exclusion argument to the same Sidon property; we have
+not found the closed form $T_k = n + k\,n(n-1)$ for $k \ge 3$
+explicitly written down in the references we surveyed, including
+Tao--Vu \S\S{}4 and 11 \cite{TaoVu2006}, Kowalski~\cite{Kowalski2025},
+the Sidon bibliography of O'Bryant~\cite{OBryant2004}, the
+Sidon-uniformity work of Ortega--Prendiville~\cite{OrtegaPrendiville2021},
+the higher-energy papers of Shkredov~\cite{Shkredov2014}, and the
+$k$-fold Sidon work of Cilleruelo--Timmons~\cite{CilleruelloTimmons2014}.
+We therefore present Theorem~\ref{thm:cube-count} as an explicit
+closed form generalising the classical $k = 2$ identity rather than
+as a deep result.
+
+\subsection{An application to a classical Bloom--Golomb pair}
+
+A homometric pair of integer Sidon sets is a pair $S, S' \subset \Z$
+with $r_{S-S} = r_{S'-S'}$ as functions on $\Z$. The first
+explicit example is due to Bloom~\cite{Bloom1977}, who showed
+$\{0,1,4,10,12,17\}$ and $\{0,1,8,11,13,17\}$ are Sidon-homometric,
+refuting an earlier claim of Piccard. Bloom and Golomb extended this
+single example to a two-parameter family
+\cite{BloomGolomb1977}:
+\begin{equation}\label{eq:BG-family}
+\begin{aligned}
+R(u,v) &= \{\,0,\;\, u,\;\, u+v,\;\, 4u+2v,\;\, 6u+2v,\;\, 8u+3v\,\}, \\
+S(u,v) &= \{\,0,\;\, u,\;\, 5u+v,\;\, 5u+2v,\;\, 7u+2v,\;\, 8u+3v\,\},
+\end{aligned}
+\end{equation}
+whose members are Sidon-homometric for generic $(u,v)$. The work of
+Gilbert--Postpischil~\cite{GilbertPostpischil1994} confirmed by
+exhaustive search that for $|S| \le 12$ all known homometric Sidon
+pairs come from \eqref{eq:BG-family}, and that no new 7-- to 12-mark
+pairs exist.
+
+For the parameters $(u, v) = (3, -2)$ one computes
+\[
+  R(3,-2) = \{0,1,3,8,14,18\},\qquad
+  S(3,-2) = \{0,3,11,13,17,18\}.
+\]
+The set $A := \{0,1,5,7,15,18\}$ is the reflection of $S(3,-2)$ under
+$x \mapsto 18 - x$, and $B := R(3,-2)$. The pair $(A, B)$ is
+therefore a 49-year-old classical Bloom--Golomb instance; this fact
+appears not to have been recorded in the Gowers-norm or
+Sidon-uniformity literature, where the pair (or its
+reflection-equivalent) reappears repeatedly in numerical experiments
+without attribution.
+
+By Theorem~\ref{thm:cube-count}, $T_k(A) = T_k(B) = 6 + 30k$ for every
+$k \ge 1$. The natural question is whether their indicator functions
+distinguish on the cyclic Gowers norm $U^3(\Z/N\Z)$ for some moderate
+$N$. We show that they do.
+
+\begin{theorem}\label{thm:cyclic}
+Let $A = \{0,1,5,7,15,18\}$ and $B = \{0,1,3,8,14,18\}$ as above. Set
+$f_S := \ind_S - 6/N$. Then for every $N \ge 37$ both $A$ and $B$ are
+Sidon in $\Z/N\Z$. The centered cyclic $U^3$ norms satisfy
+\[
+  \|f_A\|_{U^3(\Z/N\Z)}^8 = \|f_B\|_{U^3(\Z/N\Z)}^8
+  \quad \text{for } N \in \{37, 47, 53\},
+\]
+while
+\[
+  \|f_A\|_{U^3(\Z/N\Z)}^8 \ne \|f_B\|_{U^3(\Z/N\Z)}^8
+  \quad \text{for } N \in \{41, 43\}.
+\]
+The discrepancy at $N \in \{41, 43\}$ is detected by the modular
+zero count
+\[
+  M_5^{(N)}(S) := \#\bigl\{(s_1, \ldots, s_5) \in S^5 :
+                 2 s_1 - s_2 - s_3 - s_4 + s_5 \equiv 0 \pmod{N}\bigr\},
+\]
+which has $M_5^{(N)}(A) - M_5^{(N)}(B) = +4$ at $N = 41$, $-4$ at
+$N = 43$, and $0$ at $N \in \{37, 47, 53\}$.
+\end{theorem}
+
+Our proof of Theorem~\ref{thm:cyclic} verifies the mechanism
+numerically (in exact rational arithmetic) and provides an algebraic
+skeleton (Lemma~\ref{lem:subcube-factoring}); a closed-form
+polynomial identity for $M_5^{(\infty)}$ as a function of $r_{S-S}$
+alone remains open.
+
+Theorem~\ref{thm:cyclic} should be read as a cyclic-$U^3$
+analysis of the Bloom--Golomb pair $(R(3,-2), S(3,-2))$, not as a
+new construction. The pair itself has been known for nearly half a
+century; what we add is (a) the cube-count rigidity in
+Theorem~\ref{thm:cube-count} that forces $T_k(A) = T_k(B)$ on the
+integer side, and (b) the identification of a specific
+\emph{doubling relation} with a coefficient $\pm 2$ as the modular
+mechanism by which the cyclic $U^3$ norm distinguishes them. Both
+items appear to be new; neither is deep.
+
+\subsection{Notational disambiguation}
+
+The symbol $T_k(A)$ is used in the additive-combinatorics literature
+for the higher-energy invariant
+$T_k^{\text{Shk}}(A) := \#\{(a_1, \ldots, a_k, a_1', \ldots, a_k') \in
+A^{2k} : a_1 + \cdots + a_k = a_1' + \cdots + a_k'\}$
+(Shkredov \cite{Shkredov2014}, and earlier Schoen--Shkredov). This is
+the $\ell^{2k}$-moment of the convolution and \emph{differs} from our
+cube count $T_k(S)$ for $k \ge 3$; the two coincide at $k = 2$, both
+equalling $E(S,S) = 2n^2 - n$ on a Sidon set. Separately,
+Cilleruelo--Timmons \cite{CilleruelloTimmons2014} use the term
+``$k$-fold Sidon set'' for a different invariant defined by integer
+relations $\sum c_i x_i = 0$ with $|c_i| \le k$, $\sum c_i = 0$.
+Neither of these notational neighbours subsumes our
+$T_k(S) = n + k\,n(n-1)$. We use the symbol $T_k$ throughout for the
+Gowers-cube count, following Tao--Vu \S{}11.
+
+\subsection{Structure}
+
+Section~\ref{sec:background} fixes notation and recalls the relevant
+Gowers-norm formalism. Section~\ref{sec:cube-count} proves
+Theorem~\ref{thm:cube-count}. Section~\ref{sec:cyclic} proves
+Theorem~\ref{thm:cyclic}: \S\ref{ssec:identifying} identifies $(A,B)$
+inside the Bloom--Golomb family \eqref{eq:BG-family},
+\S\ref{ssec:Sidon-check} verifies the Sidon conditions,
+\S\ref{ssec:numeric} reports the numerical $U^3$ table, and
+\S\ref{ssec:mechanism} derives the doubling-relation mechanism.
+Section~\ref{sec:discussion} discusses the boundary between integer
+and cyclic invariants and Section~\ref{sec:open} lists open
+questions.
+
+\section{Background and notation}
+\label{sec:background}
+
+\subsection{Sidon sets and homometry}
+
+Throughout $S \subset \Z$ is a finite Sidon set, $n := |S|$. The
+autocorrelation $r_{S-S}: \Z \to \Z_{\ge 0}$ is the shift-invariant
+invariant of $S$ at first order. Two Sidon sets $S, S'$ are
+\emph{homometric} (in the integers) if $r_{S-S} = r_{S'-S'}$, i.e.\
+they have the same multiset of ordered differences. The first
+explicit Sidon-homometric pair is due to Bloom~\cite{Bloom1977}; the
+two-parameter family in which it sits is
+\eqref{eq:BG-family} \cite{BloomGolomb1977}; the
+turnpike / partial-digest reconstruction problem
+\cite{SkienaSmithLemke1990} and crystallographic Patterson-function
+problem are alternative names for asking for an integer set with
+given $r_{S-S}$.
+
+\subsection{Integer $2^k$-cubes}
+
+For $k \ge 1$, define
+\[
+  \mathcal{C}_k(S) \;:=\;
+  \{(x; h_1, \ldots, h_k) \in \Z^{k+1}
+    : x + \omega \cdot h \in S \text{ for every } \omega \in \{0,1\}^k\},
+\]
+and $T_k(S) := |\mathcal{C}_k(S)|$. A cube is \emph{degenerate} if
+some $h_i = 0$ and \emph{non-degenerate} otherwise.
+
+\subsection{Gowers $U^k$ norm on \texorpdfstring{$\Z/N\Z$}{Z/NZ}}
+
+For $f \colon \Z/N\Z \to \C$ and $k \ge 1$, Tao--Vu
+\cite[Eq.~(11.1)]{TaoVu2006} define the Gowers uniformity norm of
+order $k$ by
+\[
+  \|f\|_{U^k(\Z/N\Z)}^{2^k}
+  \;=\;
+  \E_{x, h_1, \ldots, h_k \in \Z/N\Z}
+    \prod_{\omega \in \{0,1\}^k}
+      \mathcal{C}^{|\omega|} f(x + \omega \cdot h),
+\]
+where $\mathcal{C}$ denotes complex conjugation (so for $f$
+real-valued the conjugation drops). Substituting $f = \ind_S$ gives
+$\|\ind_S\|_{U^k(\Z/N\Z)}^{2^k}
+= \E_{x, h_1, \ldots, h_k}
+  \prod_{\omega} \ind_S(x + \omega \cdot h)
+= T_k^{(N)}(S) / N^{k+1}$,
+where $T_k^{(N)}(S)$ counts cubes in $\Z/N\Z$
+\cite[Eq.~(11.2)]{TaoVu2006}. When no cube wraps around
+$\bmod\ N$ -- which holds whenever $N > 2k(\max S - \min S)$ -- every
+modular cube lifts uniquely to an integer cube and
+$T_k^{(N)}(S) = T_k(S)$.
+
+\subsection{Centered version}
+
+For applications of $U^3$ to homometric pairs, the centered indicator
+$f_S := \ind_S - n/N$ is more informative because the constant
+function has trivial $U^k$ for $k \ge 2$. Expanding
+$f_S = \ind_S - \alpha$ with $\alpha = n/N$,
+\begin{equation}\label{eq:centered-expansion}
+  \|f_S\|_{U^3(\Z/N\Z)}^{8}
+  = \sum_{T \subseteq \{0,1\}^3}
+    (-\alpha)^{8 - |T|}\,
+    \E_{x, h_1, h_2, h_3}
+      \prod_{\omega \in T} \ind_S(x + \omega \cdot h).
+\end{equation}
+The leading term ($T = \{0,1\}^3$) is the normalised cube count
+$T_3^{(N)}(S)/N^4$. The subleading terms count constrained
+sub-cubes; each is a probability in $[0,1]$.
+
+\section{Proof of Theorem~\ref{thm:cube-count}}
+\label{sec:cube-count}
+
+Fix a Sidon set $S \subset \Z$, $n = |S|$, and $k \ge 1$.
+
+\begin{lemma}[Sidon parallelogram exclusion]
+\label{lem:parallelogram}
+If $s_0, s_1, s_2, s_3 \in S$ satisfy
+$s_0 + s_3 = s_1 + s_2$, then $\{s_0, s_3\} = \{s_1, s_2\}$ as
+multisets.
+\end{lemma}
+
+\begin{proof}
+The equation rearranges to $s_0 - s_1 = s_2 - s_3$. If $s_0 \ne s_1$
+the common value is a nonzero difference of $S$; by the Sidon
+property it has a unique ordered representation, forcing
+$(s_0, s_1) = (s_2, s_3)$ and hence $s_3 = s_1$, giving
+$\{s_0, s_3\} = \{s_1, s_2\}$ as multisets. If $s_0 = s_1$ then
+$s_2 = s_3$ from the rearrangement, and the multiset equality
+holds trivially.
+\end{proof}
+
+\begin{lemma}[Cubes are axial]
+\label{lem:axial}
+For every $(x; h_1, \ldots, h_k) \in \mathcal{C}_k(S)$, at most one
+of $h_1, \ldots, h_k$ is non-zero.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $h_i \ne 0$ and $h_j \ne 0$ for some
+$i \ne j$. The four vertices of the cube corresponding to
+$\omega \in \{0,1\}^k$ that are constant outside coordinates
+$\{i, j\}$ form a 2-face inside $S$:
+\[
+  \{x, \; x + h_i, \; x + h_j, \; x + h_i + h_j\} \subset S.
+\]
+These satisfy $x + (x + h_i + h_j) = (x + h_i) + (x + h_j)$. By
+Lemma~\ref{lem:parallelogram}, the multiset $\{x, x + h_i + h_j\}$
+equals $\{x + h_i, x + h_j\}$. Subtracting $x$ from every element of
+both sides reduces the equality to $\{0, h_i + h_j\} = \{h_i, h_j\}$.
+
+Either $0 = h_i$ and $h_i + h_j = h_j$ (which would give $h_i = 0$,
+contradicting our hypothesis), or $0 = h_j$ and $h_i + h_j = h_i$
+(which would give $h_j = 0$, again a contradiction). No third case
+is possible. The contradiction completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cube-count}]
+By Lemma~\ref{lem:axial} every cube in $\mathcal{C}_k(S)$ is
+\emph{axial}: at most one height $h_{i_0}$ is non-zero.
+
+\emph{Type 0 (all-zero heights).} Every vertex equals $x$, so the
+cube condition reduces to $x \in S$, contributing $n$ cubes.
+
+\emph{Type $i_0$ for $i_0 \in \{1, \ldots, k\}$ (exactly the $i_0$-th
+height non-zero).} Each vertex of the cube equals either $x$ or
+$x + h_{i_0}$ according to $\omega_{i_0} \in \{0,1\}$, with all other
+coordinates of $\omega$ irrelevant. The cube condition becomes
+$\{x, x + h_{i_0}\} \subset S$ with $h_{i_0} \ne 0$. The number of
+ordered pairs $(s, s') \in S^2$ with $s \ne s'$ is $n(n-1)$, and each
+such pair determines a unique cube of this type with $x = s$,
+$h_{i_0} = s' - s$. Summing over the $k$ choices of $i_0$ gives
+$k \cdot n(n-1)$ cubes.
+
+Summing the two contributions,
+\[
+  T_k(S) = n + k\,n(n-1). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Sanity checks]
+For $k = 1$, $T_1(S) = n + n(n-1) = n^2 = |S \times S|$, as expected:
+each $(s, s') \in S^2$ gives a unique 2-cube $(s; s'-s)$. For $k = 2$,
+$T_2(S) = n + 2n(n-1) = 2n^2 - n$, the classical Sidon additive
+energy $E(S,S)$
+\cite[Prop.~4.29]{TaoVu2006},
+\cite[Prop.~2.3.7]{Kowalski2025}. For $k = 3$ and the
+size-$6$ Sidon set $A = \{0,1,5,7,15,18\}$ in
+Theorem~\ref{thm:cyclic}, the formula gives $T_3(A) = 6 + 90 = 96$;
+direct enumeration confirms this value, and the same enumeration on
+$B$ also yields $96$, in agreement with Theorem~\ref{thm:cube-count}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:cyclic}}
+\label{sec:cyclic}
+
+\subsection{Identifying $(A, B)$ inside the Bloom--Golomb family}
+\label{ssec:identifying}
+
+The Bloom--Golomb two-parameter family
+\eqref{eq:BG-family} \cite{BloomGolomb1977} is
+\[
+\begin{aligned}
+  R(u,v) &= \{0,\, u,\, u+v,\, 4u+2v,\, 6u+2v,\, 8u+3v\},\\
+  S(u,v) &= \{0,\, u,\, 5u+v,\, 5u+2v,\, 7u+2v,\, 8u+3v\}.
+\end{aligned}
+\]
+For $(u, v) = (3, -2)$,
+\[
+\begin{aligned}
+  R(3,-2) &= \{0,\, 3,\, 1,\, 8,\, 14,\, 18\}
+            = \{0,1,3,8,14,18\},\\
+  S(3,-2) &= \{0,\, 3,\, 13,\, 11,\, 17,\, 18\}
+            = \{0,3,11,13,17,18\}.
+\end{aligned}
+\]
+The reflection $\refl_d : x \mapsto d - x$ with $d = 18$ sends
+$S(3,-2)$ to $\{18, 15, 7, 5, 1, 0\} = \{0,1,5,7,15,18\}$. Thus
+$B = R(3,-2)$ and $A = \refl_{18}(S(3,-2))$. Reflection preserves the
+autocorrelation and the Sidon property, so the pair
+$(A, B) = (\refl_{18}(S(3,-2)),\, R(3,-2))$ is Sidon-homometric with
+identical $r_{S-S}$ from the underlying Bloom--Golomb construction.
+
+\subsection{Verification of the Sidon and homometric conditions}
+\label{ssec:Sidon-check}
+
+Direct enumeration of the $30$ ordered nonzero differences of $A$
+gives the positive-difference set
+\[
+  D_A^+ = \{1,2,3,4,5,6,7,8,10,11,13,14,15,17,18\}
+         \subset \{1, \ldots, 18\},
+\]
+each value occurring exactly once (the missing positive differences
+are $9, 12, 16$). The same enumeration on $B$ produces
+$D_B^+ = D_A^+$. Hence both $A$ and $B$ are integer Sidon and
+$r_{A-A}(d) = r_{B-B}(d)$ for every $d \in \Z$. By
+Theorem~\ref{thm:cube-count}, $T_k(A) = T_k(B) = 6 + 30k$ for every
+$k \ge 1$.
+
+The consecutive-gap sequences of $A$ and $B$ are $(1,4,2,8,3)$ and
+$(1,2,5,6,4)$ respectively; these are not cyclic rotations or
+reversals of each other, so $(A,B)$ is not related by a translation
+or reflection.
+
+For Sidon to transfer to $\Z/N\Z$, every nonzero integer difference
+in $[-18, 18]$ must remain nonzero and distinct $\pmod{N}$, which
+holds whenever $N \ge 37$. Hence both $A$ and $B$ are Sidon in
+$\Z/N\Z$ for all $N \ge 37$.
+
+\subsection{Numerical $U^3$ table}
+\label{ssec:numeric}
+
+For $f_S := \ind_S - 6/N$ and $S \in \{A, B\}$, exact rational
+computation of $\|f_S\|_{U^3(\Z/N\Z)}^8$ gives the table
+\begin{equation}\label{eq:U3-table}
+\begin{array}{c|cc|c}
+  N & \|f_A\|_{U^3(\Z/N\Z)}^8 & \|f_B\|_{U^3(\Z/N\Z)}^8
+    & \text{differ?} \\
+  \hline
+  37 & 2.41658 \times 10^{-5} & 2.41658 \times 10^{-5} & \text{no}\\
+  41 & 1.64460 \times 10^{-5} & 1.64815 \times 10^{-5} & \text{yes}\\
+  43 & 1.37970 \times 10^{-5} & 1.37715 \times 10^{-5} & \text{yes}\\
+  47 & 9.92868 \times 10^{-6} & 9.92868 \times 10^{-6} & \text{no}\\
+  53 & 6.39310 \times 10^{-6} & 6.39310 \times 10^{-6} & \text{no}
+\end{array}
+\end{equation}
+(The displayed entries are six-significant-figure roundings of exact
+rationals; the underlying script reproduces the rational values
+bit-for-bit. See Remark~\ref{rem:reproducibility}.)
+
+The cube count $T_3^{(N)}(S)$, which is $N^4$ times the leading
+$T = \{0,1\}^3$ term in \eqref{eq:centered-expansion}, equals
+$T_3(S) = 96$ for both $S \in \{A, B\}$ at every $N \ge 37$. Although
+the general no-wraparound criterion of \S\ref{sec:background} requires
+$N > 2k(\max S - \min S) = 6 \cdot 18 = 108$ for $k = 3$, the
+$T_3^{(N)}(S) = T_3(S)$ identity in fact holds for all $N \ge 37$
+here: by Lemma~\ref{lem:axial} every integer $2^3$-cube in $S$ is
+axial, so it spans at most one nonzero height $h \in [-18, 18]$ and
+fits inside a single residue class once $N > 36$. The discrepancy in
+\eqref{eq:U3-table} is therefore confined to the sub-cube terms with
+$|T| < 8$.
+
+\subsection{The mechanism: a doubling-relation count}
+\label{ssec:mechanism}
+
+We now identify the source of the $N \in \{41, 43\}$ discrepancy.
+
+\subsubsection{Sub-cube probabilities and $r_{S-S}$}
+\label{sssec:subcube}
+
+For each $T \subseteq \{0,1\}^3$ define
+\[
+  P_T^{(N)}(S) := \E_{x, h_1, h_2, h_3 \in \Z/N\Z}
+                  \prod_{\omega \in T} \ind_S(x + \omega \cdot h).
+\]
+A sub-cube probability $P_T^{(N)}(S)$ counts (up to normalisation
+$N^{-4}$) the tuples $(x, h_1, h_2, h_3) \in (\Z/N\Z)^4$ such that
+the prescribed vertices of the $2^3$-cube lie in $S$. Each constraint
+$x + \omega \cdot h \in S$ is a linear condition on $(x, h_1, h_2,
+h_3)$ with integer coefficient vector
+$(1, \omega_1, \omega_2, \omega_3) \in \{0,1\}^4$.
+
+\begin{lemma}\label{lem:subcube-factoring}
+For every $T \subseteq \{0,1\}^3$, $P_T^{(N)}(S)$ equals
+$N^{-4}$ times the count of solutions to a homogeneous integer linear
+system in $(x, h_1, h_2, h_3, \{s_\omega\}_{\omega \in T})$ in
+$(\Z/N\Z)^4 \times S^T$. The contribution of any solution with all
+linear forms $x + \omega \cdot h - s_\omega$ vanishing in $\Z$
+(rather than only $\bmod\ N$) depends only on $r_{S-S}$.
+\end{lemma}
+
+\begin{proof}
+The constraint $x + \omega \cdot h \in S$ is the union over
+$s_\omega \in S$ of the affine condition $x + \omega \cdot h =
+s_\omega$. Hence
+\[
+  P_T^{(N)}(S)
+   = N^{-4} \sum_{\{s_\omega\}_{\omega \in T} \in S^T}
+       \#\bigl\{ (x, h_1, h_2, h_3) \in (\Z/N\Z)^4 :
+              x + \omega \cdot h \equiv s_\omega \pmod{N}
+              \;\forall \omega \in T \bigr\}.
+\]
+For a solution in which the integer linear forms $x + \omega \cdot h
+- s_\omega$ all \emph{vanish in $\Z$} (rather than only modulo $N$),
+each pair of indices $\omega, \omega' \in T$ contributes the affine
+constraint $s_\omega - s_{\omega'} = (\omega - \omega') \cdot h$,
+which pins the integer value $s_\omega - s_{\omega'}$. The number of
+$(x, h_1, h_2, h_3) \in \Z^4$ that satisfy a prescribed compatible
+collection of such affine constraints depends only on the linear
+algebra of the coefficient matrix $(\omega - \omega')_{\omega,
+\omega' \in T}$ and not on $S$ at all; the number of choices of
+$\{s_\omega\}_{\omega \in T} \in S^T$ realising a prescribed
+difference vector $(s_\omega - s_{\omega'})_{\omega, \omega'}$ is
+the multiplicity in the multiset of $|T|$-tuples of $S$ with that
+difference profile, which is a polynomial in the autocorrelation
+values $\{r_{S-S}(d)\}_d$ -- here the absence of repeated nonzero
+differences (Sidon's defining condition, invoked via
+Lemma~\ref{lem:parallelogram}) ensures that the sub-cube count factors
+as a polynomial in $r_{S-S}$ rather than requiring higher-order
+correlations. Hence the non-wraparound contribution to
+$P_T^{(N)}(S)$ is a function of $r_{S-S}$ only.
+\end{proof}
+
+By Lemma~\ref{lem:subcube-factoring}, two Sidon-homometric sets
+$A, B$ can produce different $P_T^{(N)}(A) \ne P_T^{(N)}(B)$ only
+through solutions for which at least one linear form
+$x + \omega \cdot h - s_\omega$ is non-zero in $\Z$ but vanishes
+$\bmod\ N$. These are precisely the \emph{wraparound} solutions.
+
+\subsubsection{The doubling relation as the simplest wraparound generator}
+
+We now argue informally that the simplest non-trivial wraparound
+contribution to the difference
+$\|f_A\|_{U^3}^8 - \|f_B\|_{U^3}^8$ is captured by the
+\emph{doubling relation}
+\begin{equation}\label{eq:L-defn}
+  L(s) := 2 s_1 - s_2 - s_3 - s_4 + s_5,
+  \qquad (s_1, \ldots, s_5) \in S^5.
+\end{equation}
+The coefficient vector $(2, -1, -1, -1, 1)$ of $L$ has zero sum and
+contains a coefficient with absolute value $\ne 1$; consequently
+$L(s) = 0$ in $\Z$ cannot be reduced to two paired equalities
+$s_i = s_j$, $s_k = s_l$. The integer relation is therefore
+invisible to the Sidon ($r_{S-S}$) constraint.
+
+Define the modular and integer zero counts
+\[
+  M_5^{(N)}(S) := \#\{s \in S^5 : L(s) \equiv 0 \pmod{N}\},
+  \qquad
+  M_5^{(\infty)}(S) := \#\{s \in S^5 : L(s) = 0\}.
+\]
+Direct rational computation on $A$ and $B$ yields:
+\begin{equation}\label{eq:M5-table}
+\begin{array}{c|cc|c}
+  N & M_5^{(N)}(A) & M_5^{(N)}(B) & M_5^{(N)}(A) - M_5^{(N)}(B) \\
+  \hline
+  \infty & 158 & 158 &  0 \\
+  37     & 210 & 210 &  0 \\
+  41     & 192 & 188 & +4 \\
+  43     & 182 & 186 & -4 \\
+  47     & 172 & 172 &  0 \\
+  53     & 162 & 162 &  0
+\end{array}
+\end{equation}
+We note the following.
+
+\paragraph{The integer value is the same.} Direct enumeration gives
+$M_5^{(\infty)}(A) = M_5^{(\infty)}(B) = 158$ for the two
+Sidon-homometric sets. Rewriting $L(s) = 0$ in $\Z$ as
+$(s_1 - s_2) + (s_1 - s_3) = s_4 - s_5$ exhibits $M_5^{(\infty)}$ as a
+shift-invariant statistic of $S$, but the variable $s_1$ is shared
+between the two left-hand differences, so the value is not a
+convolution of $r_{S-S}$ alone (see Remark~\ref{rem:M5-integer}).
+The numerical equality in \eqref{eq:M5-table} is consistent with the
+general expectation that two Sidon-homometric sets share all integer
+shift-invariant statistics, but we do not give a closed-form proof
+here.
+
+\paragraph{Modular zero counts can differ.} The total modular count
+$M_5^{(N)}(S)$ admits the decomposition
+\begin{equation}\label{eq:M5-decomp}
+  M_5^{(N)}(S) = M_5^{(\infty)}(S)
+                 + \sum_{v \ne 0,\; N | v} \nu_S(v),
+  \qquad
+  \nu_S(v) := \#\{s \in S^5 : L(s) = v\}.
+\end{equation}
+The values $L(s)$ for $s \in S^5$ lie in the interval
+$[-3 D, 3 D]$ where $D = \max S - \min S = 18$; thus
+$L(s) \in [-54, 54]$, and the only nonzero multiples of $N$ that
+can occur in the sum of \eqref{eq:M5-decomp} are $v = \pm N$ for
+$N \in (27, 54]$ (and additionally $v = \pm 2N$ for $N \le 27$). For
+$N = 41$, $43$, $47$, $53$ only the $v = \pm N$ contributions appear.
+Direct computation on $A$ and $B$ gives the level-set differences in
+Table~\ref{tab:nu-diffs}.
+
+\begin{table}[h]
+\caption{Signed level-set differences $\nu_A(v) - \nu_B(v)$
+at $v = \pm N$ for $N \in \{37,41,43,47,53\}$.}
+\label{tab:nu-diffs}
+\[
+\begin{array}{c|cc|c}
+  N & \nu_A(+N) - \nu_B(+N) & \nu_A(-N) - \nu_B(-N)
+    & M_5^{(N)}(A) - M_5^{(N)}(B) \\
+  \hline
+  37 &  0 &  0 &  0 \\
+  41 & +2 & +2 & +4 \\
+  43 &  0 & -4 & -4 \\
+  47 & +2 & -2 &  0 \\
+  53 &  0 &  0 &  0
+\end{array}
+\]
+\end{table}
+
+The pattern $\nu_A(\pm 41) - \nu_B(\pm 41) = (+2, +2)$ adds
+constructively and explains $M_5^{(41)}(A) - M_5^{(41)}(B) = +4$;
+at $N = 43$ the entire $\pm N$ imbalance is concentrated on the
+$v = -43$ side, $(0, -4)$, again summing to $-4$; at $N = 47$ the
+differences $(+2, -2)$ cancel and contribute $0$. This signed
+level-set behaviour at $|v| = N$ is the modular mechanism that
+distinguishes $A$ and $B$.
+
+\paragraph{The cyclic $U^3$ table is consistent with this mechanism.}
+At every $N$ in \eqref{eq:U3-table} for which $M_5^{(N)}(A) =
+M_5^{(N)}(B)$ the centered $U^3$ values agree, and at every $N$ for
+which they differ the $U^3$ values also differ. The $\pm 4$
+deviation at $N \in \{41,43\}$ in \eqref{eq:M5-table} is consistent
+with the $U^3$ gap visible in \eqref{eq:U3-table} at the same moduli
+to within the numerical precision shown.
+
+\begin{remark}[On the integer identity for $M_5^{(\infty)}$]
+\label{rem:M5-integer}
+Rewriting $L(s) = 0$ as $(s_1 - s_2) + (s_1 - s_3) = s_4 - s_5$ shows
+that $M_5^{(\infty)}(S)$ is a shift-invariant statistic of $S$ in
+which the variable $s_1$ is shared between the two left-hand
+differences. A naive convolution of three pair-difference counts
+treats these summands as independent and \emph{overcounts}; a closed
+form for $M_5^{(\infty)}(S)$ purely as a polynomial in
+$\{r_{S-S}(d)\}_{d}$ therefore does not arise from this rearrangement
+alone. Direct enumeration of $S^5$ gives $M_5^{(\infty)}(A) =
+M_5^{(\infty)}(B) = 158$ for the two $|S| = 6$ Sidon-homometric sets
+of \eqref{eq:M5-table}; we record the integer-side equality
+numerically and leave a closed-form derivation in terms of $r_{S-S}$
+together with the higher-order shared-variable corrections to
+follow-up work.
+\end{remark}
+
+\begin{remark}[Reproducibility]
+\label{rem:reproducibility}
+The numerical tables \eqref{eq:U3-table}, \eqref{eq:M5-table} and
+Table~\ref{tab:nu-diffs} were produced by exact rational arithmetic
+in Python (\texttt{fractions.Fraction}); a self-contained
+verification script is available from the author. The script
+enumerates all $30$ ordered nonzero pair-differences of each of $A,
+B$ to verify the Sidon and homometric conditions, computes
+$\|f_S\|_{U^3(\Z/N\Z)}^8$ by direct evaluation of
+\eqref{eq:centered-expansion}, and computes $M_5^{(N)}(S)$ by
+enumeration of $S^5$.
+\end{remark}
+
+\begin{remark}[Scope of \S\ref{sssec:subcube}]
+We have shown in Lemma~\ref{lem:subcube-factoring} that all
+non-wraparound contributions to $P_T^{(N)}(S)$ factor through
+$r_{S-S}$, and we have numerically verified that the residual
+wraparound contributions are accurately captured by the level-set
+differences $\nu_S(\pm N)$ of the doubling relation $L$. A complete
+algebraic enumeration of every $T \subseteq \{0,1\}^3$ contribution
+in \eqref{eq:centered-expansion} and a closed-form expression of
+$\|f_A\|_{U^3}^8 - \|f_B\|_{U^3}^8$ as an explicit linear combination
+of $\nu_A(\pm N) - \nu_B(\pm N)$ is left to follow-up work; the
+script in Remark~\ref{rem:reproducibility} certifies the numerical
+identities of this section.
+\end{remark}
+
+Theorem~\ref{thm:cyclic} now follows by combining \S\S\ref{ssec:identifying}--\ref{ssec:mechanism}:
+\eqref{eq:U3-table} establishes the agreement at $N \in \{37, 47, 53\}$
+and the inequality at $N \in \{41, 43\}$; \eqref{eq:M5-table}
+identifies the doubling-relation count $M_5^{(N)}$ as the discrepancy
+source; Lemma~\ref{lem:subcube-factoring} explains why the
+$r_{S-S}$-determined sub-cubes cannot account for the gap, leaving
+the wraparound contributions through the integer level set of $L$ as
+the only available mechanism.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Integer rigidity versus cyclic flexibility}
+
+Theorem~\ref{thm:cube-count} records that the integer
+$2^k$-cube count of a Sidon set is rigid in the strongest possible
+sense: $T_k(S) = n(k(n-1) + 1)$ depends only on the cardinality.
+The Sidon parallelogram property
+(Lemma~\ref{lem:parallelogram}) forces every integer cube to be
+axial, and axial cubes are completely counted by $n$ and $n(n-1)$.
+No higher-order information about $S$ enters.
+
+Theorem~\ref{thm:cyclic} records that this rigidity does \emph{not}
+extend to $\Z/N\Z$ at moderate $N$. The mechanism is concrete:
+modular wraparound allows additional cube configurations to lie in
+$S$ via linear relations whose integer counterpart is non-zero. The
+simplest such relation on $|S| = 6$ Sidon sets in $[0,18]$ is the
+doubling relation $L$ of \eqref{eq:L-defn}, and the homometric pair
+in the Bloom--Golomb family $(R(3,-2), S(3,-2))$ realises a non-zero
+integer level-set imbalance $\nu_A(\pm N) - \nu_B(\pm N)$ at exactly
+$N \in \{41, 43\}$ within the surveyed range $37 \le N \le 53$.
+
+We do not claim this delineates a sharp class of moduli at which
+homometric Sidon pairs are distinguished. The single Bloom--Golomb
+parameter pair $(u,v) = (3, -2)$ produces \emph{at least} the two
+moduli $N = 41, 43$; whether other Bloom--Golomb parameter pairs
+$(u, v)$ produce other modular discriminators, and whether the
+collection of such moduli admits a structural description, is
+\S\ref{sec:open}.
+
+\subsection{Relationship to homometric / turnpike literature}
+
+The pair $(A, B)$ analysed in Theorem~\ref{thm:cyclic} sits in a
+mature literature on homometric integer sets that includes
+Bloom~\cite{Bloom1977}, Bloom--Golomb~\cite{BloomGolomb1977},
+Gilbert--Postpischil~\cite{GilbertPostpischil1994}, and the
+algorithmic turnpike framework of Skiena--Smith--Lemke
+\cite{SkienaSmithLemke1990}. None of these works
+asks for the cyclic $U^k$ behaviour of the Bloom--Golomb pairs, but
+they collectively establish (and Gilbert--Postpischil proves) that
+\eqref{eq:BG-family} captures all $6$-mark homometric Sidon pairs up
+to translation, reflection, and parameter choice. Our
+Theorem~\ref{thm:cyclic} is therefore a Gowers-norm reading of an
+example whose existence in the Sidon-homometric world has been known
+for nearly half a century.
+
+The notation $k$-fold Sidon set used in
+Cilleruelo--Timmons~\cite{CilleruelloTimmons2014} refers to a
+different (and unrelated) invariant; our notational convention follows
+Tao--Vu~\cite[\S 11.1]{TaoVu2006} and is independent of the
+Cilleruelo--Timmons definition.
+
+\section{Open questions}
+\label{sec:open}
+
+\begin{question}[Other Bloom--Golomb pairs]
+The Bloom--Golomb family \eqref{eq:BG-family} contains a
+two-parameter family of Sidon-homometric pairs. We have analysed
+only the parameter pair $(u, v) = (3, -2)$. For which other
+$(u, v) \in \Z^2$ giving Sidon $R(u,v), S(u,v)$ does the cyclic
+$U^3$ on $\Z/N\Z$ distinguish them at some $N$? Is there a uniform
+mechanism (e.g., a single doubling-style relation valid for all
+parameters), or does the modular discriminator depend on
+$(u, v)$?
+\end{question}
+
+\begin{question}[Characterisation of exceptional moduli]
+Given a Sidon-homometric pair $A, B \subset [0, D]$, can the set
+$\{N : \|f_A\|_{U^3(\Z/N\Z)} \ne \|f_B\|_{U^3(\Z/N\Z)}\}$
+be characterised in terms of explicit invariants of $(A, B)$? The
+analysis of \S\ref{ssec:mechanism} identifies a sufficient mechanism
+based on the level-set frequencies $\nu_S(\pm N)$ of the doubling
+relation $L$; we do not know whether it is also necessary, nor how
+to predict the cancellation phenomenon observed at $N = 47$ in
+Table~\ref{tab:nu-diffs}.
+\end{question}
+
+\begin{question}[$\pm N$-symmetry of $\nu_S$]
+\label{q:pmN-symmetry}
+A refinement of the previous question: characterise when the signed
+level-set difference $(\nu_A(+N) - \nu_B(+N),\, \nu_A(-N) - \nu_B(-N))$
+is \emph{symmetric} (e.g., $N = 41$ gives $(+2, +2)$, the two halves
+adding constructively) versus \emph{antisymmetric} (e.g., $N = 43$
+gives $(0, -4)$ with all weight on the negative side, or $N = 47$
+gives $(+2, -2)$ where the two halves cancel). The cyclic $U^3$
+discrepancy at modulus $N$ depends on the sum
+$(\nu_A(+N) - \nu_B(+N)) + (\nu_A(-N) - \nu_B(-N))$, so the
+symmetric/antisymmetric dichotomy of Table~\ref{tab:nu-diffs}
+directly governs which exceptional moduli are visible to $U^3$ and
+which are hidden by cancellation. We have no structural prediction
+for which moduli fall into which class.
+\end{question}
+
+\begin{question}[Higher uniformity]
+For each fixed $k \ge 4$, is there a $B_2$-set pair (necessarily
+Sidon-homometric and with identical $T_j$ for all $j$) whose cyclic
+$U^k$ norms differ at some moderate modulus? An analogue of the
+doubling relation $L$ for $U^k$ would be a length-$(2k - 1)$
+integer relation with a doubled coefficient; one expects such
+relations to exist and to support modular discriminators, but no
+explicit example is recorded.
+\end{question}
+
+\begin{question}[$B_h$-extension of Theorem~\ref{thm:cube-count}]
+For $B_h$-sets $S \subset \Z$ (those with all $h$-fold sums distinct),
+the analogue of Lemma~\ref{lem:axial} should state that at most $h -
+1$ heights $h_1, \ldots, h_k$ of any cube in $S$ are non-zero. The
+resulting formula for $T_k(S)$ would be a polynomial in $n = |S|$ of
+degree $h$ with $k$-dependent coefficients. We have not worked out
+the case $h \ge 3$.
+\end{question}
+
+\section*{Acknowledgments}
+
+This note arose during an extended LLM-assisted exploration of the
+literature on Sidon sets and their additive-combinatorial invariants;
+the identification of $(A, B)$ as a Bloom--Golomb pair surfaced during
+adversarial review of an earlier draft, and the author thanks the
+review process for producing both Theorem~\ref{thm:cube-count} and
+its honest framing. The author has no competing interests. All
+numerical computations of \S\ref{sec:cyclic} are exactly reproducible
+in standard Python with rational arithmetic.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bloom1977}
+G.~S. Bloom,
+\emph{A counterexample to a theorem of S. Piccard},
+J. Combin. Theory Ser. A \textbf{22} (1977), 378--379.
+
+\bibitem{BloomGolomb1977}
+G.~S. Bloom and S.~W. Golomb,
+\emph{Applications of numbered undirected graphs},
+Proc. IEEE \textbf{65} (1977), 562--570.
+
+\bibitem{BoseChowla1962}
+R.~C. Bose and S.~Chowla,
+\emph{Theorems in the additive theory of numbers},
+Comment. Math. Helv. \textbf{37} (1962), 141--147.
+
+\bibitem{CilleruelloTimmons2014}
+J. Cilleruelo and C. Timmons,
+\emph{$k$-fold Sidon sets},
+Electron. J. Combin. \textbf{21} (2014), no.~4, Paper 4.12, 9 pp.
+
+\bibitem{ErdosTuran1941}
+P. Erd\H{o}s and P. Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some
+  related problems},
+J. London Math. Soc. \textbf{16} (1941), 212--215.
+
+\bibitem{GilbertPostpischil1994}
+P. Gilbert and E. Postpischil,
+\emph{There are no new homometric Golomb ruler pairs with 12 marks
+  or less},
+Experimental Mathematics \textbf{3} (1994), no.~2, 147--152.
+
+\bibitem{Kowalski2025}
+E. Kowalski,
+\emph{Introduction to additive combinatorics},
+ETH Z\"urich lecture notes (2025), Proposition 2.3.7 (Sidon $L^4$
+identity) and \S 4.4 (Gowers uniformity norms).
+
+\bibitem{Lindstrom1969}
+B. Lindstr\"om,
+\emph{An inequality for $B_2$-sequences},
+J. Combin. Theory \textbf{6} (1969), 211--212.
+
+\bibitem{OBryant2004}
+K. O'Bryant,
+\emph{A complete annotated bibliography of work related to Sidon
+  sequences},
+Electron. J. Combin., Dynamic Survey DS11 (2004); arXiv:math/0407117.
+
+\bibitem{OrtegaPrendiville2021}
+M. Ortega and S. Prendiville,
+\emph{Extremal Sidon sets are Fourier uniform, with applications to
+  partition regularity},
+J. Th\'eor. Nombres Bordeaux \textbf{35} (2023), 115--134; preprint
+arXiv:2110.13447 (2021).
+
+\bibitem{Shkredov2014}
+I.~D. Shkredov,
+\emph{Energies and structure of additive sets},
+Electron. J. Combin. \textbf{21} (2014), no.~3, Paper 3.44; preprint
+arXiv:1405.3132.
+
+\bibitem{Sidon1932}
+S. Sidon,
+\emph{Ein Satz \"uber trigonometrische Polynome und seine Anwendungen
+  in der Theorie der Fourier-Reihen},
+Math. Ann. \textbf{106} (1932), 536--539.
+
+\bibitem{Singer1938}
+J. Singer,
+\emph{A theorem in finite projective geometry and some applications
+  to number theory},
+Trans. Amer. Math. Soc. \textbf{43} (1938), 377--385.
+
+\bibitem{SkienaSmithLemke1990}
+S.~S. Skiena, W.~D. Smith, and P. Lemke,
+\emph{Reconstructing sets from interpoint distances},
+Proc. 6th Annual Sympos. Comput. Geom. (1990), 332--339.
+
+\bibitem{TaoVu2006}
+T. Tao and V.~H. Vu,
+\emph{Additive combinatorics},
+Cambridge Studies in Advanced Mathematics, vol.~105, Cambridge
+University Press, Cambridge, 2006. Proposition 4.29 (p.~173) and
+Equation (11.2) (pp.~418--419).
+
+\end{thebibliography}
+
+\end{document}

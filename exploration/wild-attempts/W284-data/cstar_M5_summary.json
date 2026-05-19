@@ -1,0 +1,33 @@
+{
+  "date": "2026-05-18",
+  "range_N": [
+    1000,
+    100000
+  ],
+  "total_Sidon": 373,
+  "by_family": {
+    "Singer": 228,
+    "BoseChowla": 54,
+    "ErdosTuran": 40,
+    "Random": 51
+  },
+  "C_star_hits": 0,
+  "C_star_hits_detail": [],
+  "W222A_holds_for_all": true,
+  "min_c2_W222A": 65.36904761904762,
+  "max_rho_W279": 1357.3665814703527,
+  "max_rho_source": "ErdosTuran p=223",
+  "max_M5_star": 31155395.0,
+  "max_M5_above_mean": 1298603.5,
+  "max_fingerprint_ratio": 5.210357891965954,
+  "constraint_pass_rates": {
+    "C1": 282,
+    "C2": 0,
+    "C3": 373,
+    "C4": 373,
+    "C5": 63,
+    "C6": 373,
+    "C7": 373
+  },
+  "verdict": "C*_prof empirically EMPTY for tested N in [1000, 100000]"
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-05-18",
+  "round": "R81-W297",
+  "range_N": [
+    100000,
+    10000000
+  ],
+  "total_Sidon": 712,
+  "by_family": {
+    "Singer": 478,
+    "BoseChowla": 48,
+    "ErdosTuran": 122,
+    "Cilleruelo": 57,
+    "Random": 7
+  },
+  "C_star_hits": 0,
+  "C_star_hits_detail": [],
+  "W222A_holds_for_all": true,
+  "min_c2_W222A": 636.4307831598009,
+  "median_c2_W222A": 115429.43750003404,
+  "max_rho_W279": 41242.26406419701,
+  "max_rho_source": "ErdosTuran p=2221",
+  "max_M5_star": 7445328047.0,
+  "max_fingerprint_ratio": 16.732996484342227,
+  "min_W279D_c2_emp": 3.3621260535906505,
+  "constraint_pass_rates": {
+    "C1": 526,
+    "C2": 0,
+    "C3": 712,
+    "C4": 712,
+    "C5": 182,
+    "C6": 712,
+    "C7": 712
+  },
+  "C2_band_in": 0,
+  "C2_band_above": 186,
+  "C2_band_below": 526,
+  "adversarial_attempts": 6,
+  "adversarial_in_band": 0,
+  "adversarial_C_star_hits": 0,
+  "w286_probes": 12,
+  "w286_ratio_min": 13.231125441340328,
+  "w286_ratio_median": 13.81241155351634,
+  "verdict": "C*_prof empirically EMPTY for tested Sidon at N <= 1e7"
+}
